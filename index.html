@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>AS Security — Dashboard Meta Ads · Junio 2026</title>
+<style>
+  :root{
+    --black:#0a0a0a;
+    --panel:#141414;
+    --panel2:#1b1b1b;
+    --line:#2a2a2a;
+    --red:#e10600;
+    --red-dim:#7a0500;
+    --white:#f5f5f5;
+    --gray:#a3a3a3;
+    --gray-dim:#6f6f6f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--black);
+    color:var(--white);
+    font-family:'Segoe UI',Arial,Helvetica,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:36px 28px 80px;}
+
+  /* HEADER */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+    padding-bottom:28px;
+    margin-bottom:32px;
+    border-bottom:3px solid var(--red);
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand-mark{
+    width:44px;height:44px;border-radius:8px;
+    background:var(--red);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:18px;color:#fff;letter-spacing:-1px;
+    flex-shrink:0;
+  }
+  .brand-text h1{margin:0;font-size:20px;letter-spacing:0.5px;font-weight:700;}
+  .brand-text span{color:var(--gray);font-size:12.5px;letter-spacing:0.5px;}
+  .period{
+    text-align:right;
+  }
+  .period .label{color:var(--gray);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+  .period .value{font-size:22px;font-weight:700;color:var(--red);}
+  .period .sub{color:var(--gray-dim);font-size:12px;margin-top:2px;}
+
+  h2.section-title{
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;text-transform:uppercase;letter-spacing:2px;
+    color:var(--gray);
+    margin:56px 0 18px;
+  }
+  h2.section-title::before{
+    content:"";width:22px;height:3px;background:var(--red);display:inline-block;
+  }
+  h2.section-title .num{color:var(--red);font-weight:800;}
+
+  /* KPI GRID */
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .kpi{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px 18px 16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .kpi::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);
+  }
+  .kpi .lbl{color:var(--gray);font-size:11.5px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .kpi .val{font-size:26px;font-weight:800;color:var(--white);line-height:1.1;}
+  .kpi .val small{font-size:13px;color:var(--gray);font-weight:600;}
+  .kpi.hero{
+    grid-column:span 2;
+    background:linear-gradient(135deg,#1c1c1c,#0f0f0f);
+    border-color:var(--red-dim);
+  }
+  .kpi.hero .val{font-size:34px;color:var(--red);}
+
+  /* CALLOUT */
+  .callout{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:3px solid var(--red);
+    border-radius:8px;
+    padding:16px 20px;
+    margin-top:18px;
+    color:var(--gray);
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  .callout b{color:var(--white);}
+  .callout .tag{
+    display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:800;
+    text-transform:uppercase;letter-spacing:1px;padding:2px 8px;border-radius:4px;margin-right:8px;
+  }
+
+  /* BARS */
+  .bars{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;}
+  .bar-row{margin-bottom:16px;}
+  .bar-row:last-child{margin-bottom:0;}
+  .bar-row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  .bar-row .top .name{color:var(--white);font-weight:600;}
+  .bar-row .top .figure{color:var(--gray);}
+  .bar-track{background:var(--panel2);border-radius:5px;height:10px;overflow:hidden;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--red-dim),var(--red));border-radius:5px;}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+
+  /* TABLES */
+  .table-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+  .table-card .head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 20px;border-bottom:1px solid var(--line);
+    background:var(--panel2);
+  }
+  .table-card .head .t{font-weight:700;font-size:14.5px;}
+  .table-card .head .badge{
+    font-size:11px;color:var(--red);border:1px solid var(--red-dim);
+    padding:3px 9px;border-radius:20px;font-weight:700;letter-spacing:0.5px;
+  }
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{
+    text-align:left;color:var(--gray);font-weight:600;font-size:11px;
+    text-transform:uppercase;letter-spacing:0.6px;
+    padding:10px 16px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:11px 16px;border-bottom:1px solid #1f1f1f;color:var(--white);
+    white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#191919;}
+  td.name-cell{white-space:normal;max-width:230px;}
+  td.metric-strong{color:var(--red);font-weight:700;}
+  .status-pill{
+    display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;
+    letter-spacing:0.4px;
+  }
+  .status-active{background:rgba(225,6,0,0.15);color:#ff5c52;border:1px solid rgba(225,6,0,0.35);}
+  .sub-label{color:var(--gray-dim);font-size:11.5px;}
+
+  /* footer notes */
+  .note-list{color:var(--gray);font-size:13px;line-height:1.9;padding-left:18px;margin:0;}
+  .note-list li b{color:var(--white);}
+
+  footer{
+    margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    color:var(--gray-dim);font-size:11.5px;
+  }
+  footer .fbrand{color:var(--red);font-weight:700;}
+
+  @media(max-width:900px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .kpi.hero{grid-column:span 2;}
+    .two-col{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark">AS</div>
+      <div class="brand-text">
+        <h1>AS SECURITY</h1>
+        <span>Dashboard de rendimiento · Meta Ads</span>
+      </div>
+    </div>
+    <div class="period">
+      <div class="label">Periodo analizado</div>
+      <div class="value">1 – 30 de junio de 2026</div>
+      <div class="sub">Cuenta: Ads Principal AS · ID 2842840575984396</div>
+    </div>
+  </header>
+
+  <!-- ================= GENERAL ================= -->
+  <h2 class="section-title"><span class="num">01</span> Panorama general de la cuenta</h2>
+
+  <div class="kpi-grid">
+    <div class="kpi hero">
+      <div class="lbl">Inversión total</div>
+      <div class="val">$ 1.750.618 <small>COP</small></div>
+    </div>
+    <div class="kpi hero">
+      <div class="lbl">Leads generados</div>
+      <div class="val">923 <small>formularios</small></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Costo por lead</div>
+      <div class="val">$ 1.897 <small>COP</small></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Mensajes iniciados</div>
+      <div class="val">3 <small>conversaciones</small></div>
+    </div>
+
+    <div class="kpi">
+      <div class="lbl">Impresiones</div>
+      <div class="val">301.458</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Alcance</div>
+      <div class="val">159.176</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Clics totales</div>
+      <div class="val">13.560</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">CTR</div>
+      <div class="val">4,50%</div>
+    </div>
+
+    <div class="kpi">
+      <div class="lbl">CPC promedio</div>
+      <div class="val">$ 129 <small>COP</small></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">CPM promedio</div>
+      <div class="val">$ 5.807 <small>COP</small></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Frecuencia</div>
+      <div class="val">1,89</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Campañas activas</div>
+      <div class="val">3 <small>de 37 totales</small></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Nota</span>
+    <b>Los mensajes se dieron de forma orgánica, no por una campaña dedicada.</b>
+    En junio no hubo campaña activa con objetivo "Mensajes" — las 3 conversaciones de Messenger se originaron
+    como resultado secundario de las campañas de tráfico y leads. Esto representa una <b>oportunidad clara</b>:
+    activar una campaña dedicada de WhatsApp/Messenger en julio podría sumar un canal adicional de generación
+    de oportunidades, sin canibalizar el presupuesto de leads por formulario.
+  </div>
+
+  <!-- distribution bars -->
+  <div style="margin-top:22px" class="two-col">
+    <div class="bars">
+      <div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">Gasto por campaña</div>
+      <div class="bar-row">
+        <div class="top"><span class="name">📋 Distribución Asesorías</span><span class="figure">$ 971.517 · 55,5%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:55.5%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="top"><span class="name">2026 Renew · Formulario</span><span class="figure">$ 482.213 · 27,5%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:27.5%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="top"><span class="name">ALC Tráfico + marca</span><span class="figure">$ 296.888 · 17,0%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:17%"></div></div>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">Leads por campaña</div>
+      <div class="bar-row">
+        <div class="top"><span class="name">2026 Renew · Formulario</span><span class="figure">793 leads · 85,9%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:85.9%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="top"><span class="name">📋 Distribución Asesorías</span><span class="figure">130 leads · 14,1%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:14.1%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="top"><span class="name">ALC Tráfico + marca</span><span class="figure">Objetivo: tráfico (sin leads)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CAMPAÑAS ================= -->
+  <h2 class="section-title"><span class="num">02</span> Rendimiento por campaña</h2>
+
+  <div class="table-card">
+    <div class="head">
+      <div class="t">Campañas con inversión en junio</div>
+      <div class="badge">3 activas · 100% del gasto</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Campaña</th><th>Objetivo</th><th>Estado</th><th>Gasto</th>
+          <th>Resultado principal</th><th>Costo / resultado</th>
+          <th>Impr.</th><th>Alcance</th><th>Clics</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Frec.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">📋 [FORM] Distribución Asesorías</td>
+          <td class="sub-label">Clientes potenciales</td>
+          <td><span class="status-pill status-active">Activa</span></td>
+          <td class="metric-strong">$ 971.517</td>
+          <td>130 Leads (formulario)</td>
+          <td>$ 7.473</td>
+          <td>60.121</td><td>27.329</td><td>1.579</td><td>2,63%</td><td>$ 615</td><td>$ 16.159</td><td>2,20</td>
+        </tr>
+        <tr>
+          <td class="name-cell">[2026 Renew] Formulario · Clientes Potenciales</td>
+          <td class="sub-label">Clientes potenciales</td>
+          <td><span class="status-pill status-active">Activa</span></td>
+          <td class="metric-strong">$ 482.213</td>
+          <td>793 Leads (formulario)</td>
+          <td>$ 608</td>
+          <td>119.859</td><td>54.770</td><td>3.678</td><td>3,07%</td><td>$ 131</td><td>$ 4.023</td><td>2,19</td>
+        </tr>
+        <tr>
+          <td class="name-cell">[ALC] Tráfico + marca</td>
+          <td class="sub-label">Tráfico (clics al enlace)</td>
+          <td><span class="status-pill status-active">Activa</span></td>
+          <td class="metric-strong">$ 296.888</td>
+          <td>6.368 Clics en el enlace</td>
+          <td>$ 47</td>
+          <td>121.478</td><td>87.345</td><td>8.303</td><td>6,83%</td><td>$ 36</td><td>$ 2.444</td><td>1,39</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Contexto</span>
+    Las 34 campañas restantes de la cuenta están <b>pausadas</b> y no registraron gasto en junio (histórico de
+    campañas de venta, interacción y remarketing de periodos anteriores). No se incluyen en el detalle porque no
+    aportan datos del periodo, pero quedan disponibles para reactivar si se decide diversificar objetivos.
+  </div>
+
+  <!-- ================= AD SETS ================= -->
+  <h2 class="section-title"><span class="num">03</span> Rendimiento por conjunto de anuncios</h2>
+
+  <div class="table-card">
+    <div class="head">
+      <div class="t">📋 Distribución Asesorías <span class="sub-label">— $ 971.517 COP</span></div>
+      <div class="badge">130 leads</div>
+    </div>
+    <table>
+      <thead><tr><th>Conjunto de anuncios</th><th>Estado</th><th>Gasto</th><th>Leads</th><th>Costo/lead</th><th>Impr.</th><th>Alcance</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Frec.</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">BOG + MED + CALI + IA</td>
+          <td><span class="status-pill status-active">Activo</span></td>
+          <td class="metric-strong">$ 671.526</td><td>57</td><td>$ 11.781</td>
+          <td>36.046</td><td>18.545</td><td>2,63%</td><td>$ 708</td><td>$ 18.630</td><td>1,94</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Búsqueda B2B · Big Brands</td>
+          <td><span class="status-pill status-active">Activo</span></td>
+          <td class="metric-strong">$ 299.991</td><td>73</td><td>$ 4.109</td>
+          <td>24.075</td><td>13.560</td><td>2,62%</td><td>$ 476</td><td>$ 12.461</td><td>1,78</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-card">
+    <div class="head">
+      <div class="t">2026 Renew · Formulario <span class="sub-label">— $ 482.213 COP</span></div>
+      <div class="badge">793 leads</div>
+    </div>
+    <table>
+      <thead><tr><th>Conjunto de anuncios</th><th>Estado</th><th>Gasto</th><th>Leads</th><th>Costo/lead</th><th>Impr.</th><th>Alcance</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Frec.</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">General + intereses</td>
+          <td><span class="status-pill status-active">Activo</span></td>
+          <td class="metric-strong">$ 241.216</td><td>513</td><td>$ 470</td>
+          <td>71.478</td><td>38.844</td><td>3,32%</td><td>$ 102</td><td>$ 3.375</td><td>1,84</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Similar + AdvMax + interacción IG</td>
+          <td><span class="status-pill status-active">Activo</span></td>
+          <td class="metric-strong">$ 240.997</td><td>280</td><td>$ 861</td>
+          <td>48.381</td><td>21.157</td><td>2,69%</td><td>$ 185</td><td>$ 4.981</td><td>2,29</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-card">
+    <div class="head">
+      <div class="t">ALC Tráfico + marca <span class="sub-label">— $ 296.888 COP</span></div>
+      <div class="badge">6.368 clics</div>
+    </div>
+    <table>
+      <thead><tr><th>Conjunto de anuncios</th><th>Estado</th><th>Gasto</th><th>Resultado</th><th>Costo/resultado</th><th>Impr.</th><th>Alcance</th><th>CTR</th><th>CPC</th><th>CPM</th><th>Frec.</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">Tráfico al Perfil</td>
+          <td><span class="status-pill status-active">Activo</span></td>
+          <td class="metric-strong">$ 149.935</td><td>483 visitas al perfil</td><td>$ 310</td>
+          <td>50.145</td><td>42.166</td><td>3,16%</td><td>$ 95</td><td>$ 2.990</td><td>1,19</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Tráfico al Sitio Web</td>
+          <td><span class="status-pill status-active">Activo</span></td>
+          <td class="metric-strong">$ 146.953</td><td>4.254 vistas landing</td><td>$ 35</td>
+          <td>71.333</td><td>45.477</td><td>9,42%</td><td>$ 22</td><td>$ 2.060</td><td>1,57</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================= ADS ================= -->
+  <h2 class="section-title"><span class="num">04</span> Rendimiento por anuncio individual</h2>
+
+  <div class="callout" style="margin-top:0;margin-bottom:18px;">
+    <span class="tag">Destacado</span>
+    <b>"Video Form Proveedor"</b> (conjunto General + intereses) es el anuncio más eficiente del mes:
+    <b>513 leads a $ 470 COP c/u</b>, muy por debajo del promedio de la cuenta ($ 1.897 COP). Es el mejor
+    candidato para recibir presupuesto adicional en julio.
+  </div>
+
+  <div class="table-card">
+    <div class="head">
+      <div class="t">Anuncios con inversión en junio</div>
+      <div class="badge">22 anuncios activos</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Anuncio</th><th>Conjunto / Campaña</th><th>Gasto</th><th>Resultado</th><th>Costo/resultado</th><th>CTR</th><th>CPC</th><th>CPM</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="name-cell">Video Vacíos de Seguridad</td><td class="sub-label">Búsqueda B2B · Distribución Asesorías</td><td class="metric-strong">$ 299.991</td><td>73 leads</td><td>$ 4.109</td><td>2,62%</td><td>$ 476</td><td>$ 12.461</td></tr>
+        <tr><td class="name-cell">[Estático] Citofonía 1</td><td class="sub-label">BOG+MED+CALI+IA · Distribución Asesorías</td><td class="metric-strong">$ 297.527</td><td>24 leads</td><td>$ 12.397</td><td>2,41%</td><td>$ 802</td><td>$ 19.346</td></tr>
+        <tr><td class="name-cell">Video Form Proveedor</td><td class="sub-label">General + intereses · 2026 Renew</td><td class="metric-strong">$ 241.216</td><td>513 leads</td><td>$ 470</td><td>3,32%</td><td>$ 102</td><td>$ 3.375</td></tr>
+        <tr><td class="name-cell">Video Form Proveedor</td><td class="sub-label">Similar + AdvMax IG · 2026 Renew</td><td class="metric-strong">$ 240.997</td><td>280 leads</td><td>$ 861</td><td>2,69%</td><td>$ 185</td><td>$ 4.981</td></tr>
+        <tr><td class="name-cell">Cesar Sistemas de Seguridad</td><td class="sub-label">BOG+MED+CALI+IA · Distribución Asesorías</td><td class="metric-strong">$ 220.241</td><td>22 leads</td><td>$ 10.011</td><td>3,88%</td><td>$ 556</td><td>$ 21.586</td></tr>
+        <tr><td class="name-cell">Easy Link</td><td class="sub-label">Tráfico al Perfil · ALC Tráfico+marca</td><td class="metric-strong">$ 135.968</td><td>355 visitas perfil</td><td>$ 383</td><td>2,86%</td><td>$ 103</td><td>$ 2.939</td></tr>
+        <tr><td class="name-cell">5 cosas cams WIFI</td><td class="sub-label">Tráfico al Sitio Web · ALC Tráfico+marca</td><td class="metric-strong">$ 125.548</td><td>3.668 vistas LP</td><td>$ 34</td><td>9,07%</td><td>$ 22</td><td>$ 1.985</td></tr>
+        <tr><td class="name-cell">[Estático] Línea Sensores</td><td class="sub-label">BOG+MED+CALI+IA · Distribución Asesorías</td><td class="metric-strong">$ 115.205</td><td>9 leads</td><td>$ 12.801</td><td>1,47%</td><td>$ 944</td><td>$ 13.857</td></tr>
+        <tr><td class="name-cell">Julieth Video</td><td class="sub-label">BOG+MED+CALI+IA · Distribución Asesorías</td><td class="metric-strong">$ 16.929</td><td>0 leads</td><td>—</td><td>3,02%</td><td>$ 996</td><td>$ 30.069</td></tr>
+        <tr><td class="name-cell">EasyLink July</td><td class="sub-label">Tráfico al Sitio Web · ALC Tráfico+marca</td><td class="metric-strong">$ 12.959</td><td>379 vistas LP</td><td>$ 34</td><td>11,17%</td><td>$ 25</td><td>$ 2.778</td></tr>
+        <tr><td class="name-cell">[Estático] Citofonía Soluciones</td><td class="sub-label">BOG+MED+CALI+IA · Distribución Asesorías</td><td class="metric-strong">$ 11.227</td><td>1 lead</td><td>$ 11.227</td><td>3,03%</td><td>$ 510</td><td>$ 15.486</td></tr>
+        <tr><td class="name-cell">[Estático] Video Vigilancia</td><td class="sub-label">BOG+MED+CALI+IA · Distribución Asesorías</td><td class="metric-strong">$ 8.230</td><td>1 lead</td><td>$ 8.230</td><td>2,56%</td><td>$ 457</td><td>$ 11.724</td></tr>
+        <tr><td class="name-cell">Router</td><td class="sub-label">Tráfico al Perfil · ALC Tráfico+marca</td><td class="metric-strong">$ 8.066</td><td>79 visitas perfil</td><td>$ 102</td><td>7,61%</td><td>$ 39</td><td>$ 2.935</td></tr>
+        <tr><td class="name-cell">TandemVu</td><td class="sub-label">Tráfico al Sitio Web · ALC Tráfico+marca</td><td class="metric-strong">$ 7.254</td><td>183 vistas LP</td><td>$ 40</td><td>14,05%</td><td>$ 18</td><td>$ 2.535</td></tr>
+        <tr><td class="name-cell">Cable barato?</td><td class="sub-label">Tráfico al Perfil · ALC Tráfico+marca</td><td class="metric-strong">$ 4.790</td><td>37 visitas perfil</td><td>$ 129</td><td>4,46%</td><td>$ 117</td><td>$ 5.212</td></tr>
+        <tr><td class="name-cell">[Estático] Comparativo Control</td><td class="sub-label">BOG+MED+CALI+IA · Distribución Asesorías</td><td class="metric-strong">$ 2.167</td><td>0 leads</td><td>—</td><td>1,88%</td><td>$ 722</td><td>$ 13.544</td></tr>
+        <tr><td class="name-cell">Que vendemos?</td><td class="sub-label">Tráfico al Sitio Web · ALC Tráfico+marca</td><td class="metric-strong">$ 688</td><td>15 vistas LP</td><td>$ 46</td><td>11,64%</td><td>$ 18</td><td>$ 2.054</td></tr>
+        <tr><td class="name-cell">Que vendemos</td><td class="sub-label">Tráfico al Perfil · ALC Tráfico+marca</td><td class="metric-strong">$ 420</td><td>6 visitas perfil</td><td>$ 70</td><td>5,88%</td><td>$ 105</td><td>$ 6.176</td></tr>
+        <tr><td class="name-cell">Router</td><td class="sub-label">Tráfico al Sitio Web · ALC Tráfico+marca</td><td class="metric-strong">$ 391</td><td>8 vistas LP</td><td>$ 49</td><td>9,09%</td><td>$ 24</td><td>$ 2.222</td></tr>
+        <tr><td class="name-cell">Clase Julian</td><td class="sub-label">Tráfico al Perfil · ALC Tráfico+marca</td><td class="metric-strong">$ 350</td><td>2 visitas perfil</td><td>$ 175</td><td>2,99%</td><td>$ 175</td><td>$ 5.224</td></tr>
+        <tr><td class="name-cell">Perimetrales Julieth</td><td class="sub-label">Tráfico al Perfil · ALC Tráfico+marca</td><td class="metric-strong">$ 341</td><td>4 visitas perfil</td><td>$ 85</td><td>6,10%</td><td>$ 68</td><td>$ 4.159</td></tr>
+        <tr><td class="name-cell">AX Home</td><td class="sub-label">Tráfico al Sitio Web · ALC Tráfico+marca</td><td class="metric-strong">$ 113</td><td>1 vista LP</td><td>$ 113</td><td>4,44%</td><td>$ 57</td><td>$ 2.511</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================= LECTURAS ================= -->
+  <h2 class="section-title"><span class="num">05</span> Lecturas clave</h2>
+  <div class="callout">
+    <ul class="note-list">
+      <li><b>El formulario "2026 Renew" es el motor de leads del mes:</b> con solo 27,5% del presupuesto generó el 85,9% de los leads (793), a un costo de $608 COP — el más eficiente de la cuenta.</li>
+      <li><b>"Distribución Asesorías" tiene el costo por lead más alto ($7.473 COP):</b> vale la pena revisar segmentación y creativos de las piezas estáticas ([Estático] Línea Sensores, [Estático] Citofonía 1) antes de escalar más presupuesto ahí.</li>
+      <li><b>"ALC Tráfico + marca" mueve el mayor volumen de clics e impresiones (6.368 clics, CTR 6,83%):</b> es la campaña ideal para probar un objetivo de mensajes o leads en julio, dado el interés que ya despierta.</li>
+      <li><b>Los mensajes son un canal sin explotar todavía:</b> 3 conversaciones surgieron sin campaña dedicada — con una campaña de WhatsApp activa el potencial es mayor.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div><span class="fbrand">AS SECURITY</span> · Distribuidor autorizado Hikvision Colombia</div>
+    <div>assecurity.com.co · WhatsApp +57 310 613 8840</div>
+    <div>Dashboard generado el 3 de julio de 2026</div>
+  </footer>
+
+</div>
+</body>
+</html>
